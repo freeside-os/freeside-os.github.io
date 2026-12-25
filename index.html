@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#090c14" />
+
+  <title>Freeside OS — Immutable Linux Built From Scratch</title>
+  <meta name="description" content="Freeside OS is an immutable, LFS-based Linux distribution using musl libc, systemd, atomic Btrfs generations, /etc OverlayFS, and a custom Rust state engine." />
+
+  <!-- Open Graph & Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://freeside-os.github.io/" />
+  <meta property="og:title" content="Freeside OS — Immutable Linux Built From Scratch" />
+  <meta property="og:description" content="Read-only /usr via atomic Btrfs generations, factory-resettable /etc OverlayFS, signed UKI boot, musl libc, and vibe-coded end to end." />
+  <meta property="og:image" content="https://freeside-os.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicons -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <!-- Typography (progressive enhancement over system stack) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <img src="assets/logo.svg" alt="" width="28" height="28" class="brand-mark" />
+        <span class="brand-name">FREESIDE</span>
+        <span class="brand-tag">OS</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#status">Status</a></li>
+          <li><a href="https://freeside-os.github.io/docs/" class="nav-highlight">Docs ↗</a></li>
+          <li><a href="https://github.com/freeside-os">GitHub ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>LFS-based · musl · systemd · Atomic Btrfs · 100% Vibe-Coded</span>
+          </div>
+
+          <h1 id="main-content" tabindex="-1" class="hero-title">
+            An immutable Linux built from scratch — <span class="grad-text">and vibe-coded end to end.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Read-only <code>/usr</code> via atomic Btrfs generations, factory-resettable <code>/etc</code> OverlayFS, signed UKI boot, and isolated <code>systemd-nspawn</code> builds — architected by a human, written with AI agents, and self-hosting on bare metal.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://freeside-os.github.io/docs/guides/" class="btn btn-primary">Try in QEMU / Install →</a>
+            <a href="https://freeside-os.github.io/docs/specifications/system_architecture.html" class="btn btn-secondary">Read Architecture Spec</a>
+            <span class="hero-meta">alpha · x86_64</span>
+          </div>
+        </div>
+
+        <!-- User-Facing Straylight CLI Demo -->
+        <div class="terminal-card" data-tabs>
+          <div class="terminal-bar">
+            <span class="terminal-title">straylight</span>
+            <div class="term-tablist" role="tablist" aria-label="Straylight CLI examples">
+              <button type="button" role="tab" id="tab-sync" class="term-tab" aria-selected="true" tabindex="0">sync</button>
+              <button type="button" role="tab" id="tab-gen" class="term-tab" aria-selected="false" tabindex="-1">gen ls</button>
+              <button type="button" role="tab" id="tab-rollback" class="term-tab" aria-selected="false" tabindex="-1">rollback</button>
+            </div>
+          </div>
+
+          <div class="panel-stack">
+            <div role="tabpanel" aria-labelledby="tab-sync">
+              <pre class="terminal-pre"><span class="t-prompt">$</span> <span class="t-cmd">straylight sync</span>
+<span class="t-ok">✓</span> Synchronized <span class="t-cyan">@rootfs_gen4</span>
+  <strong>Target</strong>      main · tree 7a9c1f2e · profile dev
+  <strong>Transition</strong>  <span class="t-yellow">tree 4e1b80a3 → 7a9c1f2e</span>
+
+  <span class="t-ok">Installed</span> (2)
+    <span class="t-ok">+</span> ripgrep              <span class="t-dim">14.1.1</span>
+    <span class="t-ok">+</span> fd                   <span class="t-dim">10.2.0</span>
+
+  <span class="t-yellow">Updated</span> (1)
+    <span class="t-yellow">~</span> openssh              <span class="t-dim">10.5p1 → 10.6p2</span>
+
+<strong>Reboot to activate @rootfs_gen4.</strong></pre>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-gen" hidden="until-found">
+              <pre class="terminal-pre"><span class="t-prompt">$</span> <span class="t-cmd">straylight gen list</span>
+<strong>Generations</strong>  <span class="t-dim">(3 total · 1.4 GiB exclusive · 218 MiB cache)</span>
+
+<span class="t-dim">GEN  STATE    CREATED  PROFILE  TREE      PKGS  KERNEL</span>
+ 4   <span class="t-cyan">pending</span>  2m ago   dev      7a9c1f2e   112  6.18.2
+<span class="t-ok">*3   running</span>  3d ago   dev      4e1b80a3   110  6.18.2
+ 0   <span class="t-yellow">pinned</span>   5d ago   core     1d0f9c4b    48  6.18.2</pre>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-rollback" hidden="until-found">
+              <pre class="terminal-pre"><span class="t-prompt">$</span> <span class="t-cmd">straylight gen diff 3 4</span>
+<strong>Generation Diff</strong>  <span class="t-dim">@rootfs_gen3</span> → <span class="t-cyan">@rootfs_gen4</span>
+  <span class="t-ok">+</span> ripgrep   <span class="t-dim">14.1.1</span>
+  <span class="t-ok">+</span> fd        <span class="t-dim">10.2.0</span>
+  <span class="t-yellow">~</span> openssh   <span class="t-dim">10.5p1 → 10.6p2</span>
+
+<span class="t-prompt">$</span> <span class="t-cmd">straylight gen rollback 3</span>
+<span class="t-ok">✓</span> Default boot generation set to <span class="t-cyan">@rootfs_gen3</span> <span class="t-dim">(was @rootfs_gen4)</span>.
+<strong>Reboot to activate @rootfs_gen3.</strong></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // SYSTEM MODEL -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker kicker-cyan">01 // SYSTEM MODEL</span>
+            <h2 class="section-title">How Freeside is put together</h2>
+          </div>
+          <p class="section-subtitle">Select any layer to inspect guarantees and jump to the specification.</p>
+        </div>
+
+        <div class="arch-grid" data-tabs>
+          <div class="arch-tablist" role="tablist" aria-orientation="vertical" aria-label="Freeside architecture layers">
+            <button type="button" role="tab" id="arch-tab-usr" class="arch-tab" aria-selected="true" tabindex="0">
+              <span class="arch-tab-top">
+                <span class="arch-tab-name">Immutable /usr (Btrfs Generations)</span>
+                <span class="arch-tab-tag">RO</span>
+              </span>
+              <span class="arch-tab-desc">Atomic <code>@rootfs_*</code> subvolumes swapped cleanly on sync.</span>
+            </button>
+
+            <button type="button" role="tab" id="arch-tab-etc" class="arch-tab" aria-selected="false" tabindex="-1">
+              <span class="arch-tab-top">
+                <span class="arch-tab-name">OverlayFS /etc + Factory Reset</span>
+                <span class="arch-tab-tag arch-tab-tag-magenta">Overlay</span>
+              </span>
+              <span class="arch-tab-desc">Vendor defaults in <code>/usr/share/freeside/etc</code>, local deltas in <code>/var</code>.</span>
+            </button>
+
+            <button type="button" role="tab" id="arch-tab-boot" class="arch-tab" aria-selected="false" tabindex="-1">
+              <span class="arch-tab-top">
+                <span class="arch-tab-name">Signed UKI + DPS + LUKS2/TPM2</span>
+                <span class="arch-tab-tag arch-tab-tag-muted">systemd-boot</span>
+              </span>
+              <span class="arch-tab-desc">Discoverable partitions, encrypted root, generation boot entries.</span>
+            </button>
+
+            <button type="button" role="tab" id="arch-tab-userspace" class="arch-tab" aria-selected="false" tabindex="-1">
+              <span class="arch-tab-top">
+                <span class="arch-tab-name">musl + uutils + systemd Stack</span>
+                <span class="arch-tab-tag arch-tab-tag-muted">LFS / nspawn</span>
+              </span>
+              <span class="arch-tab-desc">Independent userland compiled strictly inside isolated sandboxes.</span>
+            </button>
+          </div>
+
+          <div class="panel-stack">
+            <div role="tabpanel" aria-labelledby="arch-tab-usr">
+              <div class="arch-panel-inner">
+                <div class="arch-panel-meta">
+                  <span class="pill-badge">ATOMIC BTRFS</span>
+                  <span class="section-subtitle">Architecture Detail</span>
+                </div>
+                <h3>Immutable /usr via Btrfs Generations</h3>
+                <p>
+                  Your running OS lives on a read-only Btrfs subvolume (<code>@rootfs_genN</code>). Updates never mutate the live root in-place: <code>straylightd</code> builds the next generation in a sibling subvolume, writes a WAL journal for crash safety, and flips the boot target atomically.
+                </p>
+                <ul>
+                  <li>Zero half-upgraded states — power loss mid-sync leaves the active system untouched.</li>
+                  <li>Instant rollback via <code>straylight gen rollback</code> or the <code>systemd-boot</code> menu.</li>
+                  <li>3-way Merkle sync fetches only changed package payloads.</li>
+                </ul>
+                <a href="https://freeside-os.github.io/docs/specifications/package_management.html" class="spec-link">
+                  Read Package Management Spec →
+                </a>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="arch-tab-etc" hidden="until-found">
+              <div class="arch-panel-inner">
+                <div class="arch-panel-meta">
+                  <span class="pill-badge">OVERLAYFS</span>
+                  <span class="section-subtitle">Architecture Detail</span>
+                </div>
+                <h3>Declarative /etc with Factory Reset</h3>
+                <p>
+                  Vendor defaults ship read-only in <code>/usr/share/freeside/etc/</code>. Machine-local edits live in <code>/var/lib/freeside/mutable-etc/</code>, cleanly separating upstream OS defaults from host state.
+                </p>
+                <ul>
+                  <li>Inspect exact local configuration drift against vendor defaults.</li>
+                  <li>Factory reset without wiping <code>/home</code> or reinstalling.</li>
+                  <li>OS upgrades refresh lower defaults without clobbering local overrides.</li>
+                </ul>
+                <a href="https://freeside-os.github.io/docs/specifications/system_architecture.html" class="spec-link">
+                  Read System Architecture Spec →
+                </a>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="arch-tab-boot" hidden="until-found">
+              <div class="arch-panel-inner">
+                <div class="arch-panel-meta">
+                  <span class="pill-badge">TRUSTED BOOT</span>
+                  <span class="section-subtitle">Architecture Detail</span>
+                </div>
+                <h3>Signed UKI, Discoverable Partitions &amp; LUKS2</h3>
+                <p>
+                  Adopts systemd's Discoverable Partitions Specification (DPS) with Unified Kernel Images (UKI), <code>systemd-boot</code>, and LUKS2 root encryption with optional TPM2 unlock.
+                </p>
+                <ul>
+                  <li>GPT partition types drive auto-discovery — no brittle <code>/etc/fstab</code> UUID wiring.</li>
+                  <li>Kernel, initrd, and cmdline bundled into a single signed UKI artifact.</li>
+                  <li>Generation boot entries managed directly by <code>straylightd</code>.</li>
+                </ul>
+                <a href="https://freeside-os.github.io/docs/flips/" class="spec-link">
+                  Read FLIP-0001 &amp; FLIP-0002 →
+                </a>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="arch-tab-userspace" hidden="until-found">
+              <div class="arch-panel-inner">
+                <div class="arch-panel-meta">
+                  <span class="pill-badge">INDEPENDENT LFS</span>
+                  <span class="section-subtitle">Architecture Detail</span>
+                </div>
+                <h3>musl libc + uutils + systemd in Isolated Sandboxes</h3>
+                <p>
+                  Built from scratch around <code>musl</code> libc, Rust <code>uutils</code> coreutils, and a modern <code>systemd</code> stack. Every package compiles inside an isolated <code>systemd-nspawn</code> container so host libraries never leak into target binaries.
+                </p>
+                <ul>
+                  <li>Two-stage bootstrap: Stage 0 seed → Stage 1 pure self-recompiled musl sandbox.</li>
+                  <li>Declarative <code>package.manifest</code> + <code>package.justfile</code> recipes.</li>
+                  <li>Reproducible DAG builds tracked by <code>rig</code> freshness checks.</li>
+                </ul>
+                <a href="https://freeside-os.github.io/docs/specifications/bootstrapping_sandbox.html" class="spec-link">
+                  Read Bootstrapping &amp; Sandbox Spec →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // ECOSYSTEM -->
+    <section id="components" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker kicker-magenta">02 // ECOSYSTEM</span>
+            <h2 class="section-title">Internal Components</h2>
+          </div>
+          <p class="section-subtitle">Each tool has a single clear boundary and deep-dive docs under <code>/docs</code>.</p>
+        </div>
+
+        <div class="comp-grid">
+          <article class="comp-card">
+            <div>
+              <div class="comp-top">
+                <h3 class="comp-name">straylight</h3>
+                <span class="pill-badge">Rust</span>
+              </div>
+              <p class="comp-role">Package manager CLI, Varlink daemon (<code>straylightd</code>), and signed registry.</p>
+              <p class="comp-detail">3-way Merkle sync, Btrfs generation snapshots and rollback, WAL crash recovery, and Ed25519 multi-repo attestation.</p>
+            </div>
+            <a href="https://freeside-os.github.io/docs/specifications/package_management.html" class="comp-link">
+              Docs <span class="visually-hidden">for straylight</span> →
+            </a>
+          </article>
+
+          <article class="comp-card">
+            <div>
+              <div class="comp-top">
+                <h3 class="comp-name">fstools</h3>
+                <span class="pill-badge">Python</span>
+              </div>
+              <p class="comp-role">Builder toolkit for packages, initrd, sandboxes, and Live ISOs.</p>
+              <p class="comp-detail">Assembles bootable UKIs, SquashFS Live ISO images, and isolated <code>systemd-nspawn</code> musl build environments.</p>
+            </div>
+            <a href="https://freeside-os.github.io/docs/guides/live_image_build.html" class="comp-link">
+              Docs <span class="visually-hidden">for fstools</span> →
+            </a>
+          </article>
+
+          <article class="comp-card">
+            <div>
+              <div class="comp-top">
+                <h3 class="comp-name">freesidectl</h3>
+                <span class="pill-badge pill-badge-planned">Planned</span>
+              </div>
+              <p class="comp-role">Unified system administration &amp; runtime control CLI.</p>
+              <p class="comp-detail">Planned operator-facing interface unifying system state, <code>/etc</code> overlay controls, and profile management.</p>
+            </div>
+            <a href="https://freeside-os.github.io/docs/specifications/system_architecture.html" class="comp-link">
+              Docs <span class="visually-hidden">for freesidectl</span> →
+            </a>
+          </article>
+
+          <article class="comp-card">
+            <div>
+              <div class="comp-top">
+                <h3 class="comp-name">freeside-installer</h3>
+                <span class="pill-badge">Python / Textual</span>
+              </div>
+              <p class="comp-role">Declarative TUI installer for the Stage 1 Live ISO.</p>
+              <p class="comp-detail">Partitions disks (DPS + LUKS2 + Btrfs), configures networking with carryover, and seeds Gen 0 <code>state.toml</code>.</p>
+            </div>
+            <a href="https://github.com/freeside-os/installer" class="comp-link">
+              Repository <span class="visually-hidden">for freeside-installer</span> →
+            </a>
+          </article>
+
+          <article class="comp-card">
+            <div>
+              <div class="comp-top">
+                <h3 class="comp-name">rig</h3>
+                <span class="pill-badge">Python</span>
+              </div>
+              <p class="comp-role">Unified workspace DAG build/dev CLI and MCP server.</p>
+              <p class="comp-detail">Tracks freshness across host tools, sandbox, packages, and Live ISO — plans minimal rebuilds and boots QEMU.</p>
+            </div>
+            <a href="https://freeside-os.github.io/docs/specifications/rig.html" class="comp-link">
+              Docs <span class="visually-hidden">for rig</span> →
+            </a>
+          </article>
+
+          <article class="comp-card">
+            <div>
+              <div class="comp-top">
+                <h3 class="comp-name">wintermute</h3>
+                <span class="pill-badge">Python / AI</span>
+              </div>
+              <p class="comp-role">Autonomous agentic packaging &amp; maintenance harness.</p>
+              <p class="comp-detail">Creates, upgrades, fixes, and security-audits package recipes against real sandboxed builds.</p>
+            </div>
+            <a href="https://freeside-os.github.io/docs/guides/wintermute.html" class="comp-link">
+              Docs <span class="visually-hidden">for wintermute</span> →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // STATUS -->
+    <section id="status" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker kicker-cyan">03 // STATUS</span>
+            <h2 class="section-title">What works today vs. what's next</h2>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <div class="status-card">
+            <h3>
+              <span class="status-dot" aria-hidden="true"></span>
+              Working Today (Self-Hosting Alpha)
+            </h3>
+            <ul>
+              <li>Stage 1 Live ISO + <code>freeside-install</code> TUI (LUKS2 + Btrfs + network carryover).</li>
+              <li><code>straylightd</code> Varlink daemon + 3-way Merkle <code>straylight sync</code>.</li>
+              <li>Full <code>straylight gen</code> lifecycle (<code>list</code>, <code>diff</code>, <code>rollback</code>, <code>pin</code>, <code>prune</code>) + WAL crash recovery.</li>
+              <li>Signed multi-repo registry publishing with Ed25519 attestation.</li>
+              <li><code>rig</code> DAG build orchestration + <code>wintermute</code> AI packaging harness.</li>
+            </ul>
+          </div>
+
+          <div class="status-card">
+            <h3>
+              <span class="status-dot status-dot-magenta" aria-hidden="true"></span>
+              On the Roadmap
+            </h3>
+            <ul>
+              <li><code>freesidectl</code> unified system management &amp; image control CLI.</li>
+              <li><code>desktop</code> profile (Wayland + COSMIC).</li>
+              <li><code>casync</code> content-addressed chunking (<code>.caidx</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="" width="20" height="20" />
+        <strong>Freeside OS</strong>
+        <span aria-hidden="true">·</span>
+        <span>Open source under freeside-os</span>
+      </div>
+
+      <ul class="footer-links">
+        <li><a href="https://freeside-os.github.io/docs/">Documentation</a></li>
+        <li><a href="https://freeside-os.github.io/docs/flips/">FLIPs</a></li>
+        <li><a href="https://github.com/freeside-os">GitHub Organization</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
