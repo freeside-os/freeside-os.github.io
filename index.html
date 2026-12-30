@@ -103,40 +103,45 @@
           <div class="panel-stack">
             <div role="tabpanel" aria-labelledby="tab-sync">
               <pre class="terminal-pre"><span class="t-prompt">$</span> <span class="t-cmd">straylight sync</span>
-<span class="t-ok">✓</span> Synchronized <span class="t-cyan">@rootfs_gen4</span>
+<span class="t-ok">✓</span> Synchronized <span class="t-cyan">@rootfs_4_7a9c1f2e</span>
   <strong>Target</strong>      main · tree 7a9c1f2e · profile dev
   <strong>Transition</strong>  <span class="t-yellow">tree 4e1b80a3 → 7a9c1f2e</span>
 
   <span class="t-ok">Installed</span> (2)
-    <span class="t-ok">+</span> ripgrep              <span class="t-dim">14.1.1</span>
-    <span class="t-ok">+</span> fd                   <span class="t-dim">10.2.0</span>
+    <span class="t-ok">+</span> podman               <span class="t-dim">6.2.1</span>
+    <span class="t-ok">+</span> mise                 <span class="t-dim">2026.12.19</span>
 
   <span class="t-yellow">Updated</span> (1)
     <span class="t-yellow">~</span> openssh              <span class="t-dim">10.5p1 → 10.6p2</span>
 
-<strong>Reboot to activate @rootfs_gen4.</strong></pre>
+<strong>Reboot to activate @rootfs_4_7a9c1f2e.</strong></pre>
             </div>
 
             <div role="tabpanel" aria-labelledby="tab-gen" hidden="until-found">
               <pre class="terminal-pre"><span class="t-prompt">$</span> <span class="t-cmd">straylight gen list</span>
-<strong>Generations</strong>  <span class="t-dim">(3 total · 1.4 GiB exclusive · 218 MiB cache)</span>
+<span class="t-cyan">//</span> <strong>Generations</strong> <span class="t-dim">(3 total · 1.4 GiB excl · 218 MiB cache)</span>
 
-<span class="t-dim">GEN  STATE    CREATED  PROFILE  TREE      PKGS  KERNEL</span>
- 4   <span class="t-cyan">pending</span>  2m ago   dev      7a9c1f2e   112  6.18.2
-<span class="t-ok">*3   running</span>  3d ago   dev      4e1b80a3   110  6.18.2
- 0   <span class="t-yellow">pinned</span>   5d ago   core     1d0f9c4b    48  6.18.2</pre>
+<span class="t-dim">GEN  NAME     STATE    CREATED  PROFILE  TREE      PKGS  KERNEL</span>
+ 4   -        <span class="t-yellow">pending</span>  2m ago   dev      7a9c1f2e    67  7.4
+<span class="t-ok">*3   dev-ok   running</span>  3d ago   dev      4e1b80a3    65  7.4
+ 0   base     <span class="t-cyan">pinned</span>   5d ago   core     1d0f9c4b    61  7.4</pre>
             </div>
 
             <div role="tabpanel" aria-labelledby="tab-rollback" hidden="until-found">
               <pre class="terminal-pre"><span class="t-prompt">$</span> <span class="t-cmd">straylight gen diff 3 4</span>
-<strong>Generation Diff</strong>  <span class="t-dim">@rootfs_gen3</span> → <span class="t-cyan">@rootfs_gen4</span>
-  <span class="t-ok">+</span> ripgrep   <span class="t-dim">14.1.1</span>
-  <span class="t-ok">+</span> fd        <span class="t-dim">10.2.0</span>
-  <span class="t-yellow">~</span> openssh   <span class="t-dim">10.5p1 → 10.6p2</span>
+<strong>Generation Diff</strong>  <span class="t-dim">@rootfs_3_4e1b80a3</span> → <span class="t-cyan">@rootfs_4_7a9c1f2e</span>
+  <strong>Transition</strong>  <span class="t-yellow">tree 4e1b80a3 → 7a9c1f2e</span>
+
+  <span class="t-ok">Added</span> (2)
+    <span class="t-ok">+</span> podman               <span class="t-dim">6.2.1</span>
+    <span class="t-ok">+</span> mise                 <span class="t-dim">2026.12.19</span>
+
+  <span class="t-yellow">Updated</span> (1)
+    <span class="t-yellow">~</span> openssh              <span class="t-dim">10.5p1 → 10.6p2</span>
 
 <span class="t-prompt">$</span> <span class="t-cmd">straylight gen rollback 3</span>
-<span class="t-ok">✓</span> Default boot generation set to <span class="t-cyan">@rootfs_gen3</span> <span class="t-dim">(was @rootfs_gen4)</span>.
-<strong>Reboot to activate @rootfs_gen3.</strong></pre>
+<span class="t-ok">✓</span> Default boot generation set to <span class="t-cyan">@rootfs_3_4e1b80a3</span>.
+<strong>Reboot to activate @rootfs_3_4e1b80a3.</strong></pre>
             </div>
           </div>
         </div>
@@ -174,7 +179,7 @@
 
             <button type="button" role="tab" id="arch-tab-boot" class="arch-tab" aria-selected="false" tabindex="-1">
               <span class="arch-tab-top">
-                <span class="arch-tab-name">UKI + DPS + LUKS2/TPM2</span>
+                <span class="arch-tab-name">UKI + DPS + LUKS2</span>
                 <span class="arch-tab-tag arch-tab-tag-muted">systemd-boot</span>
               </span>
               <span class="arch-tab-desc">Discoverable partitions, encrypted root, generation boot entries.</span>
@@ -198,7 +203,7 @@
                 </div>
                 <h3>Immutable Rootfs via Btrfs Generations</h3>
                 <p>
-                  Your running OS lives on a read-only Btrfs subvolume (<code>@rootfs_genN</code>), while persistent host data lives on <code>@var</code>. Updates never mutate the live root in-place: <code>straylightd</code> builds the next generation in a sibling subvolume, writes a WAL journal for crash safety, and flips the boot target atomically.
+                  Your running OS lives on a read-only Btrfs subvolume (<code>@rootfs_gen0</code>, <code>@rootfs_N_hash</code>), while persistent host data lives on <code>@var</code>. Updates never mutate the live root in-place: <code>straylightd</code> builds the next generation in a sibling subvolume, writes a WAL journal for crash safety, and flips the boot target atomically.
                 </p>
                 <ul>
                   <li>Zero half-upgraded states — power loss mid-sync leaves the active system untouched.</li>
@@ -235,12 +240,12 @@
             <div role="tabpanel" aria-labelledby="arch-tab-boot" hidden="until-found">
               <div class="arch-panel-inner">
                 <div class="arch-panel-meta">
-                  <span class="pill-badge">TRUSTED BOOT</span>
+                  <span class="pill-badge">UEFI / UKI BOOT</span>
                   <span class="section-subtitle">Architecture Detail</span>
                 </div>
                 <h3>UKI, Discoverable Partitions &amp; LUKS2</h3>
                 <p>
-                  Adopts systemd's Discoverable Partitions Specification (DPS) with Unified Kernel Images (UKI), <code>systemd-boot</code>, and LUKS2 root encryption with optional TPM2 unlock.
+                  Adopts systemd's Discoverable Partitions Specification (DPS) with Unified Kernel Images (UKI), <code>systemd-boot</code>, and LUKS2 root encryption (enforced Secure Boot and signed TPM2 PCR 11 unlock planned in FLIP-0002).
                 </p>
                 <ul>
                   <li>GPT partition types drive auto-discovery — no brittle <code>/etc/fstab</code> UUID wiring.</li>
@@ -311,7 +316,7 @@
                 <span class="pill-badge">Python</span>
               </div>
               <p class="comp-role">Builder toolkit for packages, initrd, sandboxes, and Live ISOs.</p>
-              <p class="comp-detail">Assembles bootable UKIs, SquashFS Live ISO images, and isolated <code>systemd-nspawn</code> musl build environments.</p>
+              <p class="comp-detail">Assembles initramfs archives, SquashFS Live ISO images, pure musl compiler sandboxes, and Grype SBOM CVE audits.</p>
             </div>
             <a href="https://freeside-os.github.io/docs/specifications/fstools.html" class="comp-link">
               Docs <span class="visually-hidden">for fstools</span> →
@@ -325,7 +330,7 @@
                 <span class="pill-badge">Python / Textual</span>
               </div>
               <p class="comp-role">Declarative TUI installer for the Stage 1 Live ISO.</p>
-              <p class="comp-detail">Partitions disks (DPS + LUKS2 + Btrfs), configures networking with carryover, and seeds Gen 0 <code>state.toml</code>.</p>
+              <p class="comp-detail">Formats target partitions (DPS + LUKS2 + Btrfs), configures networking with carryover, and seeds Gen 0 <code>state.toml</code>.</p>
             </div>
             <a href="https://github.com/freeside-os/installer" class="comp-link">
               Repository <span class="visually-hidden">for freeside-installer</span> →
@@ -382,9 +387,9 @@
             </h3>
             <ul>
               <li>Stage 1 Live ISO + <code>freeside-install</code> TUI (LUKS2 + Btrfs + network carryover).</li>
-              <li><code>straylightd</code> Varlink daemon + 3-way Merkle <code>straylight sync</code>.</li>
-              <li>Full <code>straylight gen</code> lifecycle (<code>list</code>, <code>diff</code>, <code>rollback</code>, <code>pin</code>, <code>prune</code>) + WAL crash recovery.</li>
-              <li>Signed multi-repo registry publishing with Ed25519 attestation.</li>
+              <li><code>straylightd</code> Varlink daemon + 3-way Merkle <code>straylight sync</code> &amp; <code>restore</code>.</li>
+              <li>Full <code>straylight gen</code> lifecycle (<code>list</code>, <code>diff</code>, <code>rollback</code>, <code>pin</code>/<code>unpin</code>, <code>name</code>, <code>remove</code>, <code>prune</code>) + WAL crash recovery.</li>
+              <li>Signed multi-repo registry publishing with Ed25519 attestation (<code>straylight-registry</code>).</li>
               <li><code>rig</code> DAG build orchestration + <code>wintermute</code> AI packaging harness.</li>
             </ul>
           </div>
@@ -392,13 +397,19 @@
           <div class="status-card">
             <h3>
               <span class="status-dot status-dot-magenta" aria-hidden="true"></span>
-              On the Roadmap
+              On the Roadmap &amp; Known Gaps
             </h3>
             <ul>
-              <li>Enforced UEFI Secure Boot (FLIP-0002 Phase 2).</li>
-              <li><code>desktop</code> profile (Wayland + COSMIC).</li>
-              <li><code>casync</code> content-addressed chunking (<code>.caidx</code>).</li>
+              <li>Public static package/ISO hosting &amp; tree-pinned sandbox distribution (FLIP-0004 / FLIP-0005).</li>
+              <li>Enforced UEFI Secure Boot &amp; signed TPM2 PCR 11 unlock (FLIP-0002 Phase 2).</li>
+              <li><code>linux-firmware</code>, expanded CLI/server packages, and the <code>desktop</code> Wayland profile.</li>
+              <li><code>casync</code> content-addressed chunking (<code>.caidx</code>) and multi-repo runtime sync.</li>
             </ul>
+            <p style="margin: 14px 0 0; font-size: 13.5px;">
+              <a href="https://freeside-os.github.io/docs/reference/known_limitations.html" class="spec-link">
+                Read Full Known Limitations &amp; Missing Functionality →
+              </a>
+            </p>
           </div>
         </div>
       </div>
@@ -416,6 +427,7 @@
 
       <ul class="footer-links">
         <li><a href="https://freeside-os.github.io/docs/">Documentation</a></li>
+        <li><a href="https://freeside-os.github.io/docs/reference/known_limitations.html">Known Limitations</a></li>
         <li><a href="https://freeside-os.github.io/docs/flips/">FLIPs</a></li>
         <li><a href="https://github.com/freeside-os">GitHub Organization</a></li>
       </ul>
